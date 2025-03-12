@@ -10,7 +10,7 @@ $highlight-color: #ff0000;
   background-color: $navbar-bg-color;
   box-shadow: $navbar-box-shadow;
   max-width: 100%;
-  transition: top 0.3s ease, background-color 0.3s ease;
+  transition: top 0.5s ease;
   z-index: 1000;
 
   height: 56px;
@@ -24,8 +24,8 @@ $highlight-color: #ff0000;
     top: 0;
     left: 0;
     right: 0;
-    background-color: transparent;
-    box-shadow: $navbar-box-shadow-sticky;
+    // background-color: $navbar-bg-color;
+    // box-shadow: $navbar-box-shadow-sticky;
   }
 
   #left {

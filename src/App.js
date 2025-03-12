@@ -1,12 +1,8 @@
+import Homepage from "./pages/Homepage";
 import "./App.scss";
-import Navbar from "./components/Navbar/Navbar";
 
 function App() {
-  return (
-    <div className="app">
-      <Navbar />
-    </div>
-  );
+  return <Homepage />;
 }
 
 export default App;
