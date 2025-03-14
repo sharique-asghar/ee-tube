@@ -8,7 +8,7 @@ const Homepage = () => {
   const [loading, setLoading] = useState(false);
   const [hasMore, setHasMore] = useState(true);
   const [nextPageToken, setNextPageToken] = useState(null);
-  const [query, setQuery] = useState("champions"); // Default search query
+  const [query, setQuery] = useState("travel destinations"); // Default search query
 
   const fetchVideos = useCallback(async () => {
     if (loading || !hasMore) return; // Avoid multiple requests
