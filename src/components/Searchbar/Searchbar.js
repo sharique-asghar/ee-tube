@@ -2,30 +2,26 @@ import React, { useEffect, useState } from "react";
 import SearchSvg from "../../assets/search.svg";
 import "./Searchbar.scss";
 
-const Searchbar = () => {
+const Searchbar = (props) => {
+  const { handleQueryChange } = props;
   const [isSearchClicked, setIsSearchClicked] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-
-  // Check if the window width is less than 576px (for mobile view)
-  const checkIfMobile = () => {
-    const isMobileWidth = window.innerWidth < 576;
-    setIsMobile(isMobileWidth);
-    if (!isMobileWidth) setIsSearchClicked(false);
-  };
-
-  // Add event listener for window resizing
-  useEffect(() => {
-    checkIfMobile(); // Check initial window size
-    window.addEventListener("resize", checkIfMobile); // Listen for resize events
-
-    return () => {
-      window.removeEventListener("resize", checkIfMobile); // Cleanup on component unmount
-    };
-  }, []);
+  const [inputValue, setInputValue] = useState("");
   const handleSearchIconClick = (e) => {
     console.log(e.target);
     setIsSearchClicked(true);
   };
+
+  const handleInputChange = (e) => {
+    setInputValue(e.target.value);
+  };
+
+  const handleInputKeyPress = (e) => {
+    if (e.key === "Enter") {
+      handleQueryChange(e.target.value);
+    }
+  };
+
+  const handleFormOnSubmit = (e) => e.preventDefault();
 
   return (
     <>
@@ -36,8 +32,15 @@ const Searchbar = () => {
         }`}
       >
         <div className="search-input-box" role="search">
-          <form className="search-form">
-            <input className="search-input" type="text" placeholder="Search" />
+          <form className="search-form" onSubmit={handleFormOnSubmit}>
+            <input
+              className="search-input"
+              value={inputValue}
+              onChange={handleInputChange}
+              onKeyDown={handleInputKeyPress}
+              type="text"
+              placeholder="Search"
+            />
           </form>
         </div>
         <button className="input-search-button">

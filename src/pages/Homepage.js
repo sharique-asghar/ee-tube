@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import Layout from "../components/Layout/Layout";
 import { getSearchedData } from "../services/youtubeService";
 import VideoList from "../components/VideoList/VideoList";
+import Spinner from "../components/Spinner/Spinner";
 
 const Homepage = () => {
   const [videos, setVideos] = useState(null);
@@ -53,8 +54,7 @@ const Homepage = () => {
   };
 
   // Handle query change
-  const handleQueryChange = (event) => {
-    const newQuery = event.target.value;
+  const handleQueryChange = (newQuery) => {
     setQuery(newQuery);
   };
 
@@ -66,11 +66,16 @@ const Homepage = () => {
     };
   }, [handleScroll]);
 
+  const childProps = {
+    query,
+    handleQueryChange,
+  };
+
   return (
-    <Layout dataTestId="homepage">
+    <Layout {...childProps}>
       <div id="video-list">
         {videos?.length ? <VideoList items={videos} /> : null}
-        {loading && <div>Loading...</div>}
+        {loading && <Spinner />}
         {!hasMore && <div>No more videos to load</div>}
       </div>
     </Layout>

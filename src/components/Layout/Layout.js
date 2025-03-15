@@ -1,11 +1,12 @@
+import React from "react";
 import Navbar from "../Navbar/Navbar";
 import "./Layout.scss";
 
-function Layout(props) {
+function Layout({ children, ...props }) {
   return (
-    <div className="layout" data-test-id={props.dataTestId}>
-      <Navbar />
-      <main className="container">{props.children}</main>
+    <div className="layout" data-test-id="layout">
+      <Navbar {...props} />
+      <main className="container">{children}</main>
     </div>
   );
 }
