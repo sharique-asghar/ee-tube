@@ -10,9 +10,10 @@ const Homepage = () => {
   const [hasMore, setHasMore] = useState(true);
   const [nextPageToken, setNextPageToken] = useState(null);
   const [query, setQuery] = useState("travel destinations"); // Default search query
+  const [isSearchClicked, setIsSearchClicked] = useState(false);
 
   const fetchVideos = useCallback(async () => {
-    if (loading || !hasMore) return; // Avoid multiple requests
+    if (loading || !hasMore || !query) return;
     setLoading(true);
     try {
       const data = await getSearchedData({ query });
@@ -53,11 +54,6 @@ const Homepage = () => {
     }
   };
 
-  // Handle query change
-  const handleQueryChange = (newQuery) => {
-    setQuery(newQuery);
-  };
-
   useEffect(() => {
     // Listen to the scroll event
     window.addEventListener("scroll", handleScroll);
@@ -66,9 +62,25 @@ const Homepage = () => {
     };
   }, [handleScroll]);
 
+  // Handle query change
+  const handleQueryChange = (newQuery) => {
+    setQuery(newQuery);
+  };
+
+  const handleSearchIconClick = () => {
+    setIsSearchClicked(true);
+  };
+
+  const handleBackButtonClick = () => {
+    setIsSearchClicked(false);
+  };
+
   const childProps = {
     query,
+    isSearchClicked,
     handleQueryChange,
+    handleSearchIconClick,
+    handleBackButtonClick,
   };
 
   return (

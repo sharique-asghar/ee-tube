@@ -1,15 +1,11 @@
 import React, { useEffect, useState } from "react";
 import SearchSvg from "../../assets/search.svg";
+import ClearSvg from "../../assets/close.svg";
 import "./Searchbar.scss";
 
 const Searchbar = (props) => {
-  const { handleQueryChange } = props;
-  const [isSearchClicked, setIsSearchClicked] = useState(false);
+  const { isSearchClicked, handleQueryChange, handleSearchIconClick } = props;
   const [inputValue, setInputValue] = useState("");
-  const handleSearchIconClick = (e) => {
-    console.log(e.target);
-    setIsSearchClicked(true);
-  };
 
   const handleInputChange = (e) => {
     setInputValue(e.target.value);
@@ -17,11 +13,19 @@ const Searchbar = (props) => {
 
   const handleInputKeyPress = (e) => {
     if (e.key === "Enter") {
-      handleQueryChange(e.target.value);
+      handleQueryChange(e.target.value.trim());
     }
   };
 
+  const handleClearButtonClick = () => {
+    setInputValue("");
+  };
+
   const handleFormOnSubmit = (e) => e.preventDefault();
+
+  const handleSearchButtonClick = () => {
+    inputValue.trim() && handleQueryChange(inputValue.trim());
+  };
 
   return (
     <>
@@ -42,8 +46,16 @@ const Searchbar = (props) => {
               placeholder="Search"
             />
           </form>
+          <div className={`d-none ${inputValue ? "clear-button-wrapper" : ""}`}>
+            <button className="clear-button" onClick={handleClearButtonClick}>
+              <img src={ClearSvg} alt="clear" className="clear-icon" />
+            </button>
+          </div>
         </div>
-        <button className="input-search-button">
+        <button
+          className="input-search-button"
+          onClick={handleSearchButtonClick}
+        >
           <span className="search-icon-container">
             <img src={SearchSvg} alt="search-icon" />
           </span>

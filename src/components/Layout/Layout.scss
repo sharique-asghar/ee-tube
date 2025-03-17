@@ -1,6 +1,6 @@
+@use "../../styles/root" as *;
+
 .container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  @include d-flex-center();
   margin: 16px;
 }

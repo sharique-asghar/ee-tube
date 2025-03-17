@@ -1,5 +1,8 @@
-$yt-icon-button-icon-width: 24px;
-$yt-icon-button-icon-height: 24px;
+@use "../../styles/root" as *;
+
+.d-none {
+  @include d-none();
+}
 
 .d-flex-clicked-mobile {
   @media (max-width: 576px) {
@@ -28,7 +31,7 @@ $yt-icon-button-icon-height: 24px;
   }
 
   .search-input-box {
-    position: relative;
+    // position: relative;
     align-items: center;
     border: 1px solid #c6c6c6;
     border-right: 0;
@@ -48,7 +51,7 @@ $yt-icon-button-icon-height: 24px;
       .search-input {
         padding: 1px 0;
         margin: 0;
-        max-width: 100%;
+        width: 100%;
         background-color: transparent;
         border: none;
         box-shadow: none;
@@ -61,12 +64,35 @@ $yt-icon-button-icon-height: 24px;
     }
   }
 
+  .clear-button-wrapper {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+
+    .clear-button {
+      @include d-flex-center();
+      flex-shrink: 0;
+      border: 0;
+      cursor: pointer;
+      border-radius: 50%;
+      background: transparent;
+      width: inherit;
+      height: inherit;
+    }
+
+    .clear-icon {
+      @include image-defaults();
+    }
+  }
+
   button.input-search-button {
     border: 1px solid #d3d3d3;
     background-color: #f8f8f8;
     width: 64px;
     border-radius: 0 40px 40px 0;
-    justify-content: center;
+    text-align: center;
     cursor: pointer;
     padding: 0;
     margin: 0;
@@ -76,15 +102,12 @@ $yt-icon-button-icon-height: 24px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      position: relative;
       vertical-align: middle;
-      width: $yt-icon-button-icon-width;
-      height: $yt-icon-button-icon-height;
+      width: $icon-button-icon-width;
+      height: $icon-button-icon-height;
 
       img {
-        max-width: 100%;
-        max-height: 100%;
-        object-fit: contain;
+        @include image-defaults();
       }
     }
   }
@@ -110,13 +133,11 @@ $yt-icon-button-icon-height: 24px;
     max-height: 100%;
     line-height: 0;
     cursor: pointer;
-    width: $yt-icon-button-icon-width;
-    height: $yt-icon-button-icon-height;
+    width: $icon-button-icon-width;
+    height: $icon-button-icon-height;
 
     .icon-container {
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      @include d-flex-center();
       max-width: 100%;
       max-height: 100%;
 
