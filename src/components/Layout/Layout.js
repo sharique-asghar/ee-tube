@@ -4,7 +4,7 @@ import "./Layout.scss";
 
 function Layout({ children, ...props }) {
   return (
-    <div className="layout" data-test-id="layout">
+    <div className="layout" data-testid="layout">
       <Navbar {...props} />
       <main className="container">{children}</main>
     </div>

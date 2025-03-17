@@ -34,6 +34,7 @@ const Searchbar = (props) => {
         className={`search-bar ${
           isSearchClicked ? "d-flex-clicked-mobile" : ""
         }`}
+        data-testid="searchbar"
       >
         <div className="search-input-box" role="search">
           <form className="search-form" onSubmit={handleFormOnSubmit}>
@@ -44,10 +45,18 @@ const Searchbar = (props) => {
               onKeyDown={handleInputKeyPress}
               type="text"
               placeholder="Search"
+              data-testid="search-input"
             />
           </form>
-          <div className={`d-none ${inputValue ? "clear-button-wrapper" : ""}`}>
-            <button className="clear-button" onClick={handleClearButtonClick}>
+          <div
+            className={`d-none ${inputValue ? "clear-button-wrapper" : ""}`}
+            data-testid="clear-button-wrapper"
+          >
+            <button
+              className="clear-button"
+              onClick={handleClearButtonClick}
+              data-testid="clear-button"
+            >
               <img src={ClearSvg} alt="clear" className="clear-icon" />
             </button>
           </div>
@@ -55,14 +64,15 @@ const Searchbar = (props) => {
         <button
           className="input-search-button"
           onClick={handleSearchButtonClick}
+          data-testid="input-search-button"
         >
-          <span className="search-icon-container">
+          <span className="search-icon">
             <img src={SearchSvg} alt="search-icon" />
           </span>
         </button>
       </div>
       <div
-        id="search-icon-container"
+        data-testid="search-icon-container"
         className={`search-icon-box ${
           isSearchClicked ? "d-none-clicked-mobile" : ""
         }`}
@@ -71,6 +81,7 @@ const Searchbar = (props) => {
           className="search-icon-button"
           aria-label="Search"
           onClick={handleSearchIconClick}
+          data-testid="search-icon-button"
         >
           <span className="icon-container">
             <img className="search-image" src={SearchSvg} alt="Search" />

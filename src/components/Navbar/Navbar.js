@@ -24,17 +24,25 @@ const Navbar = (props) => {
   }, []);
 
   return (
-    <nav className={`navbar ${isSticky ? "sticky" : ""}`}>
+    <nav className={`navbar ${isSticky ? "sticky" : ""}`} data-testid="navbar">
       <div id="left">
-        <div className={`logo ${props.isSearchClicked ? "d-none-imp" : ""}`}>
+        <div
+          className={`logo ${props.isSearchClicked ? "d-none-imp" : ""}`}
+          data-testid="logo-container"
+        >
           <img className="brand-logo" src={YoutubeLogo} alt="Logo" />
         </div>
         <div
           className={`d-none ${
             props.isSearchClicked ? "back-button-wrapper" : ""
           }`}
+          data-testid="back-button-wrapper"
         >
-          <button className="back-button" onClick={props.handleBackButtonClick}>
+          <button
+            className="back-button"
+            onClick={props.handleBackButtonClick}
+            data-testid="back-button"
+          >
             <img src={BackSvg} alt="Back" />
           </button>
         </div>
