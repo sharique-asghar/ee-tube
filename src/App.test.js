@@ -1,8 +1,19 @@
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import { render, screen } from "@testing-library/react";
+import App from "./App";
+import Homepage from "./pages/Homepage";
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+describe("App Component", () => {
+  it("should render Homepage component", () => {
+    render(<App />);
+
+    const homepageElement = screen.getByTestId("homepage-container");
+    expect(homepageElement).toBeInTheDocument();
+  });
+
+  it("should render App without crashing", () => {
+    render(<App />);
+
+    // Simply ensure that no errors are thrown during rendering
+    expect(() => render(<App />)).not.toThrow();
+  });
 });

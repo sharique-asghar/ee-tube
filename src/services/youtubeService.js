@@ -17,6 +17,6 @@ export const getSearchedData = async (params = {}) => {
     return data;
   } catch (err) {
     console.error("Error in getting searched data", err);
-    throw Error(err.message);
+    throw err;
   }
 };

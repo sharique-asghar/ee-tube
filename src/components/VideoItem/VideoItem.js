@@ -4,7 +4,7 @@ import { formatString } from "../../helpers/utils";
 
 function VideoItem(props) {
   const { snippet, id } = props;
-  const { thumbnails, title, channelTitle } = snippet;
+  const { thumbnails, title = "", channelTitle = "" } = snippet;
 
   const formattedTitle = useCallback(() => formatString(title), [title]);
   const formattedChannelTitle = useCallback(
@@ -15,12 +15,12 @@ function VideoItem(props) {
   return (
     <div
       className="content"
-      key={`${title}-${id.videoId}`}
+      key={`${title}-${id?.videoId || ""}`}
       data-testid="video-item"
     >
       <div className="thumbnail">
         <a data-testid="thumbnail" href="">
-          <img src={thumbnails.high.url} alt="thumbnail" />
+          <img src={thumbnails?.high?.url || ""} alt="thumbnail" />
         </a>
       </div>
       <div className="details">

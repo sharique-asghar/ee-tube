@@ -5,7 +5,7 @@ import VideoList from "../components/VideoList/VideoList";
 import Spinner from "../components/Spinner/Spinner";
 
 const Homepage = () => {
-  const [videos, setVideos] = useState(null);
+  const [videos, setVideos] = useState([]);
   const [loading, setLoading] = useState(false);
   const [hasMore, setHasMore] = useState(true);
   const [nextPageToken, setNextPageToken] = useState(null);
@@ -17,13 +17,12 @@ const Homepage = () => {
     setLoading(true);
     try {
       const data = await getSearchedData({ query });
-      console.log(data);
-      const newVideos = data.items;
+      // console.log(data);
+      const newVideos = data?.items || [];
       setVideos((prevVideos) => [...prevVideos, ...newVideos]);
-      setNextPageToken(data.nextPageToken);
+      setNextPageToken(data?.nextPageToken || null);
 
-      // If no more videos are available, set hasMore to false
-      if (!data.nextPageToken) {
+      if (!data?.nextPageToken) {
         setHasMore(false);
       }
     } catch (err) {
@@ -33,17 +32,14 @@ const Homepage = () => {
     }
   }, [loading, hasMore, query, nextPageToken]);
 
-  // This effect listens for query changes and fetches videos accordingly
   useEffect(() => {
-    // Reset state and fetch new videos when the query changes
     setVideos([]);
     setNextPageToken(null);
     setHasMore(true);
 
-    fetchVideos(); // Fetch videos when query changes
+    fetchVideos();
   }, [query]);
 
-  // Handle scroll event to detect when the user reaches the bottom
   const handleScroll = () => {
     const scrollPosition =
       window.innerHeight + document.documentElement.scrollTop;
@@ -55,14 +51,12 @@ const Homepage = () => {
   };
 
   useEffect(() => {
-    // Listen to the scroll event
     window.addEventListener("scroll", handleScroll);
     return () => {
-      window.removeEventListener("scroll", handleScroll); // Clean up the listener on component unmount
+      window.removeEventListener("scroll", handleScroll);
     };
   }, [handleScroll]);
 
-  // Handle query change
   const handleQueryChange = (newQuery) => {
     setQuery(newQuery);
   };
@@ -85,7 +79,7 @@ const Homepage = () => {
 
   return (
     <Layout {...childProps}>
-      <div id="video-list">
+      <div data-testid="homepage-container">
         {videos?.length ? <VideoList items={videos} /> : null}
         {loading && <Spinner />}
         {!hasMore && <div>No more videos to load</div>}

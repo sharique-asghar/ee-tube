@@ -3,9 +3,9 @@ import VideoItem from "../VideoItem/VideoItem";
 import "./VideoList.scss";
 
 const VideoList = (props) => (
-  <div className="contents">
-    {props.items.map((item) => (
-      <VideoItem {...item} key={item.id.videoId} />
+  <div className="contents" data-testid="video-list">
+    {props.items.map((item, index) => (
+      <VideoItem {...item} key={`${item.id.videoId}-${index}`} />
     ))}
   </div>
 );
