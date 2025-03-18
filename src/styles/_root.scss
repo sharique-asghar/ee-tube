@@ -1,11 +1,12 @@
 $navbar-bg-color: #f8f8f8;
 $navbar-bg-color-sticky: #fff;
 $navbar-box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-$navbar-box-shadow-sticky: 0 4px 8px rgba(0, 0, 0, 0.2);
-$highlight-color: #ff0000;
 
 $icon-button-icon-width: 24px;
 $icon-button-icon-height: 24px;
+
+$spec-text-primary: #0f0f0f;
+$spec-text-secondary: #606060;
 
 @mixin d-none {
   display: none;

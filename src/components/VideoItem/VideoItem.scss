@@ -1,5 +1,4 @@
-$spec-text-primary: #0f0f0f;
-$spec-text-secondary: #606060;
+@use "../../styles/root" as *;
 
 .content {
   display: flex;
@@ -29,7 +28,6 @@ $spec-text-secondary: #606060;
   }
 
   .details {
-    // position: relative;
     cursor: pointer;
     flex: auto;
     display: flex;
@@ -71,7 +69,7 @@ $spec-text-secondary: #606060;
           color: $spec-text-secondary;
 
           .separator {
-            margin: 0 8px; // Space around the dot separator
+            margin: 0 8px;
           }
         }
       }

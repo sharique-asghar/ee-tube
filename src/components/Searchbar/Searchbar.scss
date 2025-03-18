@@ -23,7 +23,7 @@
   margin: 0 0 0 20px;
   padding: 0 4px;
   height: 40px;
-  color: #0f0f0f;
+  color: $spec-text-primary;
 
   @media (max-width: 576px) {
     display: none;
@@ -31,7 +31,6 @@
   }
 
   .search-input-box {
-    // position: relative;
     align-items: center;
     border: 1px solid #c6c6c6;
     border-right: 0;
@@ -89,7 +88,7 @@
 
   button.input-search-button {
     border: 1px solid #d3d3d3;
-    background-color: #f8f8f8;
+    background-color: $navbar-bg-color;
     width: 64px;
     border-radius: 0 40px 40px 0;
     text-align: center;
