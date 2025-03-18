@@ -1,16 +1,23 @@
 import React, { useCallback } from "react";
+import { formatDateTime, formatString } from "../../helpers/utils";
 import "./VideoItem.scss";
-import { formatString } from "../../helpers/utils";
 
 function VideoItem(props) {
   const { snippet, id } = props;
-  const { thumbnails, title = "", channelTitle = "" } = snippet;
+  const {
+    thumbnails,
+    title = "",
+    channelTitle = "",
+    publishedAt = "",
+  } = snippet;
 
   const formattedTitle = useCallback(() => formatString(title), [title]);
   const formattedChannelTitle = useCallback(
     () => formatString(channelTitle),
     [channelTitle]
   );
+
+  const publishedTime = formatDateTime(publishedAt);
 
   return (
     <div
@@ -29,8 +36,12 @@ function VideoItem(props) {
             {formattedTitle()}
           </div>
           <div className="metadata">
-            <div className="byline" data-testid="byline">
-              {formattedChannelTitle()}
+            <div className="byline">
+              <span data-testid="channel-title">{formattedChannelTitle()}</span>
+              <span className="separator">•</span>
+              <span className="published" data-testid="published-time">
+                {publishedTime}
+              </span>
             </div>
           </div>
         </div>
